@@ -3,7 +3,7 @@ import * as vscode from 'vscode';
 export function connectWebviewMessageBridge({ panel, context, subscriptions }) {
   panel.webview.onDidReceiveMessage(async message => {
     if (message.command === 'data') {
-      const dataUri = vscode.Uri.joinPath(context.extensionUri, 'src', 'v7', 'data.json');
+      const dataUri = vscode.Uri.joinPath(context.extensionUri, 'src', 'v8', 'data.json');
 
       try {
         const bytes = await vscode.workspace.fs.readFile(dataUri);

@@ -1,4 +1,4 @@
-export function hookExtensionMessages({ appendMessage }) {
+export function addMessageListeners({ appendMessage }) {
   window.addEventListener('message', event => {
     const message = event.data;
 
