@@ -6,3 +6,5 @@ const vscode = acquireVsCodeApi();
 const elements = getElements();
 
 addListeners({ vscode, elements, appendMessage });
+
+vscode.postMessage({ command: 'load' });

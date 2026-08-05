@@ -1,4 +1,4 @@
-export function addMessageListeners({ appendMessage }) {
+export function addMessageListeners({ elements, appendMessage }) {
   window.addEventListener('message', event => {
     const message = event.data;
 
@@ -8,6 +8,15 @@ export function addMessageListeners({ appendMessage }) {
 
     if (message.command === 'data') {
       appendMessage('Data: ' + JSON.stringify(message.data), 'from-extension');
+    }
+
+    if (message.command === 'formLoad') {
+      if (elements.heading && message.name) {
+        elements.heading.textContent = message.name;
+      }
+      if (message.message !== undefined) {
+        appendMessage('Message: ' + message.message, 'from-extension');
+      }
     }
 
     if (message.command === 'error') {

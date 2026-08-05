@@ -10,5 +10,5 @@ export function addListeners({ vscode, elements, appendMessage }) {
 
   addClickListeners({ vscode, elements, sendMessage });
   addKeydownListeners({ elements, sendMessage });
-  addMessageListeners({ appendMessage });
+  addMessageListeners({ elements, appendMessage });
 }
