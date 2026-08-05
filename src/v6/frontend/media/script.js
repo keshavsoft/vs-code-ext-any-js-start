@@ -3,6 +3,7 @@
   const messagesEl = document.getElementById('messages');
   const input = document.getElementById('msg');
   const sendBtn = document.getElementById('send');
+  const dataBtn = document.getElementById('data');
 
   function appendMessage(text, className) {
     const item = document.createElement('div');
@@ -25,6 +26,9 @@
   }
 
   sendBtn.addEventListener('click', sendMessageToExtension);
+  dataBtn.addEventListener('click', () => {
+    vscode.postMessage({ command: 'data' });
+  });
 
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
@@ -37,6 +41,14 @@
 
     if (message.command === 'reply') {
       appendMessage('Extension: ' + message.text, 'from-extension');
+    }
+
+    if (message.command === 'data') {
+      appendMessage('Data: ' + JSON.stringify(message.data), 'from-extension');
+    }
+
+    if (message.command === 'error') {
+      appendMessage('Error: ' + message.text, 'from-extension');
     }
   });
 })();

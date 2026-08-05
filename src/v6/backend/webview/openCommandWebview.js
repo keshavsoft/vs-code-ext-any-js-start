@@ -6,7 +6,7 @@ export function openCommandWebview(context) {
   const panel = createCommandWebviewPanel();
 
   panel.webview.html = renderWebviewHtml(panel.webview);
-  connectWebviewMessageBridge({ panel, subscriptions: context.subscriptions });
+  connectWebviewMessageBridge({ panel, context, subscriptions: context.subscriptions });
 }
 
 export default { openCommandWebview };
