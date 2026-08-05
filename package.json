@@ -10,17 +10,30 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [
-    "onCommand:vs-code-ext-any-js-start.helloWorld"
-  ],
+  "activationEvents": [],
   "main": "./extension.js",
   "contributes": {
     "commands": [
       {
         "command": "vs-code-ext-any-js-start.helloWorld",
         "title": "Hello World"
+      },
+      {
+        "command": "addTableName",
+        "title": "addTableName"
       }
-    ]
+    ],
+    "menus": {
+      "explorer/context": [],
+      "editor/context": [],
+      "editor/title": [
+        {
+          "command": "addTableName",
+          "when": "resourceFilename == routes.js",
+          "group": "navigation@3"
+        }
+      ]
+    }
   },
   "scripts": {
     "lint": "eslint .",
