@@ -1,7 +1,7 @@
-import { registerHelloWorldWebviewCommand } from './helloWorldWebviewCommand.js';
+import { registerWebviewCommand } from './registerWebviewCommand.js';
 
-export function registerHelloCommand(context) {
-  registerHelloWorldWebviewCommand(context);
+export function registerBackendCommands(context) {
+  registerWebviewCommand(context);
 }
 
-export default { registerHelloCommand };
+export default { registerBackendCommands };

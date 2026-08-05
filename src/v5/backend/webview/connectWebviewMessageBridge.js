@@ -1,4 +1,4 @@
-export function connectHelloWorldMessageReplies({ panel, subscriptions }) {
+export function connectWebviewMessageBridge({ panel, subscriptions }) {
   panel.webview.onDidReceiveMessage(message => {
     if (message.command !== 'send') {
       return;
@@ -7,9 +7,9 @@ export function connectHelloWorldMessageReplies({ panel, subscriptions }) {
     console.log('Message from webview:', message.text);
     panel.webview.postMessage({
       command: 'reply',
-      text: `Extension received: ${message.text}`
+      text: `Extension received: ${message.text}----`
     });
   }, undefined, subscriptions);
 }
 
-export default { connectHelloWorldMessageReplies };
+export default { connectWebviewMessageBridge };

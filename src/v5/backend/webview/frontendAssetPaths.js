@@ -8,9 +8,9 @@ export function getFrontendAssetPaths() {
   const mediaDir = path.join(frontendDir, 'media');
 
   return {
-    htmlDiskPath: path.join(frontendDir, 'index.html'),
-    scriptFsPath: path.join(mediaDir, 'script.js'),
-    styleFsPath: path.join(mediaDir, 'styles.css')
+    htmlPath: path.join(frontendDir, 'index.html'),
+    scriptPath: path.join(mediaDir, 'script.js'),
+    stylePath: path.join(mediaDir, 'styles.css')
   };
 }
 
