@@ -4,8 +4,8 @@ import { openCommandWebview } from './webview/openCommandWebview.js';
 const commandId = 'addTableName';
 
 export function registerWebviewCommand(context) {
-  const disposable = vscode.commands.registerCommand(commandId, () => {
-    openCommandWebview(context);
+  const disposable = vscode.commands.registerCommand(commandId, (uri) => {
+    openCommandWebview(context, uri);
   });
 
   context.subscriptions.push(disposable);
