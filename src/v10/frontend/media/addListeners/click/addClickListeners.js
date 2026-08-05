@@ -1,7 +1,11 @@
-export function addClickListeners({ vscode, elements, sendMessage }) {
-  elements.sendBtn.addEventListener('click', sendMessage);
+export function addClickListeners({ vscode, elements }) {
+  elements.sendBtn.addEventListener('click', () => {
+    console.log('Send button clicked: checking for config.json...');
+    vscode.postMessage({ command: 'readConfig' });
+  });
 
-  elements.dataBtn.addEventListener('click', () => {
-    vscode.postMessage({ command: 'data' });
+  elements.receiveBtn.addEventListener('click', () => {
+    console.log('Receive button clicked: getting data.json...');
+    vscode.postMessage({ command: 'receive' });
   });
 }
