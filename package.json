@@ -2,7 +2,8 @@
   "name": "vs-code-ext-any-js-start",
   "displayName": "any js start point",
   "description": "VS Code extension that opens a simple webview for sending messages between the webview and extension host.",
-  "version": "0.0.1",
+  "version": "1.1.1",
+  "type": "module",
   "engines": {
     "vscode": "^1.125.0"
   },
