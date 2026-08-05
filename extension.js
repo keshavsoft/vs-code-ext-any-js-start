@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-async function loadHighestOrchestrator() {
+function loadHighestOrchestrator() {
 	const __filename = fileURLToPath(import.meta.url);
 	const __dirname = path.dirname(__filename);
 	const srcDir = path.join(__dirname, 'src');
@@ -13,7 +13,7 @@ async function loadHighestOrchestrator() {
 	try {
 		entries = fs.readdirSync(srcDir, { withFileTypes: true });
 	} catch (e) {
-		throw new Error('Could not read src directory: ' + e.message);
+		return Promise.reject(new Error('Could not read src directory: ' + e.message));
 	}
 
 	const versions = entries
@@ -23,26 +23,25 @@ async function loadHighestOrchestrator() {
 
 	if (versions.length === 0) {
 		// fallback: try unversioned orchestrator
-		try {
-			return await import(new URL('./src/orchestrator.js', import.meta.url).href);
-		} catch (e) {
-			throw new Error('No versioned orchestrator found and no fallback orchestrator present.');
-		}
+		return import(new URL('./src/orchestrator.js', import.meta.url).href).catch(() => {
+			return Promise.reject(new Error('No versioned orchestrator found and no fallback orchestrator present.'));
+		});
 	}
 
 	const highest = versions[0];
 	const moduleUrl = new URL(`./src/${highest}/orchestrator.js`, import.meta.url).href;
-	return await import(moduleUrl);
+	return import(moduleUrl);
 }
 
-export async function activate(context) {
+export function activate(context) {
 	console.log('Congratulations, your extension "vs-code-ext-any-js-start" is now active!');
-	const orchestrator = await loadHighestOrchestrator();
-	if (orchestrator && typeof orchestrator.register === 'function') {
-		orchestrator.register(context);
-	} else {
+	return loadHighestOrchestrator().then(orchestrator => {
+		if (orchestrator && typeof orchestrator.register === 'function') {
+			orchestrator.register(context);
+			return;
+		}
 		throw new Error('Orchestrator module does not export `register(context)`');
-	}
+	});
 }
 
 export function deactivate() {
